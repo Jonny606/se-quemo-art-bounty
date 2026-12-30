@@ -1,0 +1,45 @@
+name: Deploy showcase to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch art bundle and assemble site
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/se-quemo-bundle.zip https://se-quemo-assets-8ls05q-preview.freebuff.site/download/se-quemo-art-bounty.zip
+          mkdir -p _x _site/download
+          unzip -q /tmp/se-quemo-bundle.zip -d _x
+          cp -r "_x/se-quemo-art-bounty/source/web/." _site/
+          cp /tmp/se-quemo-bundle.zip _site/download/se-quemo-art-bounty.zip
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

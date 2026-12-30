@@ -4,7 +4,7 @@ Design entry for bounty **TSK-K8MHRNFT** (card game art): one design system for 
 
 **Showcase page (GitHub Pages):** https://jonny606.github.io/se-quemo-art-bounty/
 
-**Print files (ZIP, 300 dpi, 3 mm bleed):** https://se-quemo-assets-8ls05q-preview.freebuff.site/download/se-quemo-art-bounty.zip
+**Print files (ZIP, 300 dpi, 3 mm bleed):** https://jonny606.github.io/se-quemo-art-bounty/download/se-quemo-art-bounty.zip
 
 ## What is inside the ZIP
 
